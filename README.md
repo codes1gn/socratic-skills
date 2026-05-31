@@ -12,7 +12,7 @@
 **`sk` is to AI agent skills what `brew` is to packages.**  
 One command to install, update, test, and manage all your AI agent skill packs.
 
-[📦 Install](#installation) · [🚀 Quick Start](#quick-start) · [📖 Docs](https://codes1gn.github.io/socratic-skills) · [🧪 8,400 Tests Passing](#testing)
+[📦 Install](#installation) · [🚀 Quick Start](#quick-start) · [🌐 Website](https://codes1gn.github.io/socratic-skills) · [📖 Skills Registry](#skills-registry) · [🧪 8,400 Tests Passing](#testing)
 
 </div>
 
