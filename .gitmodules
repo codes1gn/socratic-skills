@@ -1,0 +1,15 @@
+[submodule "skills/agent-handoff"]
+	path = skills/agent-handoff
+	url = git@github.com:codes1gn/agent-handoff.git
+
+[submodule "skills/arxiv-cli"]
+	path = skills/arxiv-cli
+	url = git@github.com:codes1gn/arxiv-cli.git
+
+[submodule "skills/workflows"]
+	path = skills/workflows
+	url = git@github.com:codes1gn/workflows.git
+
+[submodule "skills/ir-explorer"]
+	path = skills/ir-explorer
+	url = git@github.com:codes1gn/ir-explorer.git

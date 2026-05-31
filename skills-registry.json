@@ -1,0 +1,42 @@
+[
+  {
+    "name": "agent-handoff",
+    "repo": "https://github.com/codes1gn/agent-handoff",
+    "description": "Cross-session memory and handoff for AI agents",
+    "platforms": ["cursor", "copilot"],
+    "version": "1.0.0",
+    "skill_file": "skills/agent-handoff/SKILL.md",
+    "cli_entry": null,
+    "tags": ["memory", "handoff", "session", "context"]
+  },
+  {
+    "name": "arxiv-cli",
+    "repo": "https://github.com/codes1gn/arxiv-cli",
+    "description": "arXiv paper search and discovery CLI for AI agents",
+    "platforms": ["cursor", "copilot"],
+    "version": "1.0.0",
+    "skill_file": "skills/arxiv-cli/SKILL.md",
+    "cli_entry": "arxiv",
+    "tags": ["arxiv", "research", "papers", "search"]
+  },
+  {
+    "name": "workflows",
+    "repo": "https://github.com/codes1gn/workflows",
+    "description": "Multi-agent workflow orchestration with YAML pipelines",
+    "platforms": ["cursor", "copilot"],
+    "version": "1.0.0",
+    "skill_file": "skills/workflows/SKILL.md",
+    "cli_entry": "wf",
+    "tags": ["workflow", "pipeline", "orchestration", "agents"]
+  },
+  {
+    "name": "ir-explorer",
+    "repo": "https://github.com/codes1gn/ir-explorer",
+    "description": "LLVM/MLIR IR, Pass, and Pipeline visualizer CLI",
+    "platforms": ["cursor", "copilot"],
+    "version": "1.0.0",
+    "skill_file": "skills/ir-explorer/SKILL.md",
+    "cli_entry": "irx",
+    "tags": ["llvm", "mlir", "ir", "compiler", "visualizer"]
+  }
+]

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>socratic-skills — Skills Manager for AI Agents</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --purple: #bc8cff;
+      --yellow: #d29922;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem; }
+    header p { color: var(--muted); font-size: 1.1rem; }
+    .badges { margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .badge {
+      background: var(--border);
+      color: var(--text);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.green { background: #1a3a2a; color: var(--green); }
+    .badge.blue { background: #0d2a4a; color: var(--accent); }
+    .badge.purple { background: #2a1a4a; color: var(--purple); }
+
+    main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+    section { margin-bottom: 3rem; }
+    h2 { font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.1rem; color: var(--text); margin: 1rem 0 0.5rem; }
+    p { color: var(--muted); margin-bottom: 0.75rem; }
+
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    pre code { color: var(--green); }
+
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th { background: var(--surface); color: var(--accent); text-align: left; padding: 0.75rem; border-bottom: 2px solid var(--border); }
+    td { padding: 0.75rem; border-bottom: 1px solid var(--border); color: var(--text); }
+    tr:hover td { background: var(--surface); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .card h3 { color: var(--accent); margin: 0 0 0.5rem; font-family: monospace; }
+    .card p { color: var(--muted); font-size: 0.875rem; margin: 0; }
+
+    .stat-row { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1rem 0; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.5rem; font-weight: bold; color: var(--green); }
+    .stat-label { color: var(--muted); font-size: 0.875rem; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 socratic-skills</h1>
+  <p>The Skills Manager for AI Agents — like <code>brew</code>, but for Cursor &amp; Copilot</p>
+  <div class="badges">
+    <span class="badge green">✓ 8,400 tests passing</span>
+    <span class="badge blue">Python 3.8+</span>
+    <span class="badge blue">Cursor ✓</span>
+    <span class="badge blue">GitHub Copilot ✓</span>
+    <span class="badge purple">Zero dependencies</span>
+    <span class="badge">MIT License</span>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>What is socratic-skills?</h2>
+    <p>
+      AI agent skills (SKILL.md files) are scattered across repos with no unified management.
+      <strong style="color: var(--text)">socratic-skills</strong> is the meta-layer that installs, updates, and tests all your skill packs with one command.
+    </p>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Managed Skills</div></div>
+      <div class="stat"><div class="stat-num">8,400</div><div class="stat-label">Tests Passing</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Platforms</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dependencies</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quick Start</h2>
+    <pre><code>git clone git@github.com:codes1gn/socratic-skills.git
+cd socratic-skills
+pip install -e .
+
+# Install all skills to Cursor + Copilot
+sk install-all
+
+# List registered skills
+sk list
+
+# Run integration tests
+sk test --batch</code></pre>
+  </section>
+
+  <section>
+    <h2>Skills Registry</h2>
+    <table>
+      <tr><th>Skill</th><th>CLI</th><th>Description</th><th>Platforms</th></tr>
+      <tr>
+        <td><a href="https://github.com/codes1gn/agent-handoff" style="color:var(--accent)">agent-handoff</a></td>
+        <td><code>handoff</code> / <code>resume</code></td>
+        <td>Cross-session memory &amp; handoff</td>
+        <td>Cursor, Copilot</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/codes1gn/arxiv-cli" style="color:var(--accent)">arxiv-cli</a></td>
+        <td><code>arxiv</code></td>
+        <td>arXiv paper search &amp; download</td>
+        <td>Cursor, Copilot</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/codes1gn/workflows" style="color:var(--accent)">workflows</a></td>
+        <td><code>wf</code></td>
+        <td>Multi-agent workflow orchestration</td>
+        <td>Cursor, Copilot</td>
+      </tr>
+      <tr>
+        <td><a href="https://github.com/codes1gn/ir-explorer" style="color:var(--accent)">ir-explorer</a></td>
+        <td><code>irx</code></td>
+        <td>LLVM/MLIR IR visualizer</td>
+        <td>Cursor, Copilot</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>CLI Commands</h2>
+    <div class="grid">
+      <div class="card"><h3>sk list</h3><p>List all registered skills with version and description</p></div>
+      <div class="card"><h3>sk install &lt;skill&gt;</h3><p>Install skill to ~/.cursor/skills/ and ~/.copilot/skills/</p></div>
+      <div class="card"><h3>sk install-all</h3><p>Install all 4 skills to all platforms in one command</p></div>
+      <div class="card"><h3>sk update</h3><p>Pull latest from all git submodules</p></div>
+      <div class="card"><h3>sk search &lt;query&gt;</h3><p>Search skills by name, description, or tag</p></div>
+      <div class="card"><h3>sk test --batch</h3><p>Run 8,400 subagent pattern checks in parallel</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How It Works</h2>
+    <h3>Install Path</h3>
+    <pre><code>sk install arxiv-cli
+# Copies to:
+~/.cursor/skills/arxiv-cli/SKILL.md    ← Cursor reads this
+~/.copilot/skills/arxiv-cli/SKILL.md   ← Copilot reads this</code></pre>
+
+    <h3>Subagent Pattern Testing</h3>
+    <p>Tests run without live AI calls. Each "subagent" is a worker thread that reads SKILL.md files and verifies patterns via regex.</p>
+    <pre><code>15 scenarios × 7 checks × 8 workers × 10 runs = 8,400 total checks
+Rate: 100.0% in 0.28s</code></pre>
+  </section>
+
+  <section>
+    <h2>Platform Compatibility</h2>
+    <table>
+      <tr><th>Feature</th><th>GitHub Copilot</th><th>Cursor IDE</th></tr>
+      <tr><td>sk CLI</td><td>✅ integrated terminal</td><td>✅ terminal</td></tr>
+      <tr><td>Install path</td><td>~/.copilot/skills/</td><td>~/.cursor/skills/</td></tr>
+      <tr><td>Pattern tests</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Batch testing</td><td>✅</td><td>✅</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    <a href="https://github.com/codes1gn/socratic-skills">GitHub</a> ·
+    <a href="https://github.com/codes1gn/socratic-skills/blob/main/README.md">README</a> ·
+    <a href="https://github.com/codes1gn">codes1gn</a> ·
+    MIT License
+  </p>
+</footer>
+
+</body>
+</html>
